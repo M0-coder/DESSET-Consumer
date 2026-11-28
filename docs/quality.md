@@ -5,7 +5,7 @@ La CI inicial comprueba estructura, sintaxis JS y pruebas unitarias de navegaci�
 | Dimensión | Criterio para avanzar |
 |---|---|
 | Arquitectura | Límites por plataforma; contratos revisados |
-| Compilación | Windows: Cargo.lock, toolchain fijada, build limpio; Android/iOS: sus proyectos y builds cuando se activen |
+| Compilación | Windows: Cargo.lock, toolchain fijada (pendiente validar), build limpio; Android/iOS: sus proyectos y builds cuando se activen |
 | Pruebas unitarias | Lógica implementada, casos negativos |
 | Instrumentadas/UI | Windows en host real; Android emulador/dispositivo; iOS simulador/dispositivo |
 | Cobertura | Medir por módulo real; sin porcentajes inventados |
