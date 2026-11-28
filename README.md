@@ -8,6 +8,6 @@ Monorepo de la aplicación de clientes. Windows primero, Android después, iOS p
 - Repositorio público: no introducir secretos, datos reales o activos reservados.
 
 ## Desarrollo Desktop
-Node 22 (>=22.12), npm y requisitos oficiales de Tauri para Windows. Desde `apps/desktop`: `npm ci`, `npm test`, `npm run build`. Si aún no existe package-lock.json, la CI de resolución inicial lo genera para revisión; no se considera un build reproducible hasta incorporarlo. Para previsualizar en navegador: `npm run preview` después del build. Para compilar Windows: ver [Desktop](apps/desktop/README.md).
+Node 22 (>=22.12), npm y requisitos oficiales de Tauri para Windows. Desde `apps/desktop`: `npm ci`, `npm test`, `npm run build`. El lockfile npm se conserva en Git; Cargo.lock sigue pendiente. Para previsualizar en navegador: `npm run preview` después del build. Para compilar Windows: ver [Desktop](apps/desktop/README.md).
 
 Ver [arquitectura](docs/architecture.md), [alcance](docs/product-scope.md), [calidad](docs/quality.md), [seguridad](SECURITY.md) y [contribución](CONTRIBUTING.md).

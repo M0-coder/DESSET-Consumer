@@ -19,12 +19,6 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22.16.0'
-      - name: Resolve initial npm lock if absent (review before merge)
-        run: |
-          if [ ! -f package-lock.json ]; then
-            npm install --package-lock-only --ignore-scripts --no-audit --no-fund
-            node -e 'const b=require("node:fs").readFileSync("package-lock.json").toString("base64");for(const s of b.match(/.{1,800}/g))console.log("NPM_LOCK_CHUNK:"+s)'
-          fi
       - name: Install locked dependencies
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Unit tests
@@ -46,13 +40,6 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22.16.0'
-      - name: Resolve initial npm lock if absent
-        shell: pwsh
-        run: |
-          if (-not (Test-Path package-lock.json)) {
-            npm install --package-lock-only --ignore-scripts --no-audit --no-fund
-            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          }
       - name: Install frontend dependencies
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Build frontend
