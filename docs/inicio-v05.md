@@ -1,0 +1,7 @@
+# Inicio V05 — implementación acotada
+
+Referencia: DESSET-Inicio-V05.html y DESSET-Inicio-V05-Entrega.md entregados por el titular. No se incorporan los originales al repositorio público. Alcance: sidebar, barra superior, tres campañas, oportunidades, comercios, módulos editoriales, marketplace, colección y recomendados. Búsqueda local, filtros, favoritos y carrito en memoria; detalle y accesos reservados en diálogo. No checkout, autenticación, backend, persistencia, geolocalización, secciones independientes ni otros repositorios. Precios y Huacho son ejemplos; recursos visuales sustituidos por placeholders explícitos hasta autorización de activos propios/licenciados. Paleta provisional V05. No declarar equivalencia fotográfica.
+
+Seguridad: recursos locales, CSP sin cambios, no capacidades nuevas, React sin HTML dinámico, cantidades limitadas a 99 y moneda en céntimos. No confiar en estas reglas cliente para transacciones reales. Diálogo nativo, foco restaurado, controles con nombres accesibles; comprobar teclado y lector de pantalla reales antes de aceptación. Estado vacío disponible; no simular errores de red ni carga de backend inexistente.
+
+Aceptación: CI del SHA exacto, pruebas modelo y regresión, revisión visual 1366x768 y 1920x1080, ventana reducida y DPI, ejecución WebView2. Cobertura/mutation testing y auditoría de dependencias Rust no certificados. Sin merge ni release. El PR sigue en revisión.

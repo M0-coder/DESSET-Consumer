@@ -44,3 +44,38 @@ test("both dependency locks are tracked inputs to CI", () => {
   assert.match(ci, /cargo build --locked/);
   assert.doesNotMatch(ci, /generate-lockfile|CARGO_LOCK_CHUNK/);
 });
+
+import {items,findItem,groups,selectItems,searchItems,filterItems,changeQuantity,cartLines,count,subtotal,toggleFavorite,money} from "../apps/desktop/web/features/home/home.model.ts";
+test("V05 sections preserve ordered fixture membership and unique IDs",()=>{
+ assert.equal(new Set(items.map(i=>i.id)).size,14);
+ assert.deepEqual(selectItems(groups.oportunidades).map(i=>i.id),["burger","camera","stay","yogurt"]);
+ assert.equal(selectItems(groups.marketplace).length,5);assert.equal(selectItems(groups.recomendados).length,4);
+ assert.ok(items.every(i=>i.cents===null||Number.isSafeInteger(i.cents)&&i.cents>=0));
+ assert.deepEqual(selectItems(["missing"]),[]);
+});
+test("search normalizes accents and case and supports empty results",()=>{
+ assert.ok(searchItems("CAMARA").some(i=>i.id==="camera"));assert.equal(searchItems("no-existe").length,0);
+ assert.ok(searchItems(" huaura ").every(i=>i.meta.includes("Huaura")));
+ assert.ok(filterItems("Comercio").every(i=>i.market==="Comercio"));
+ assert.equal(filterItems("recomendados").length,4);assert.equal(filterItems("oportunidades").length,4);
+});
+test("cart uses integer cents, quantity limits and only commerce",()=>{
+ const initial={};const a=changeQuantity(initial,"burger",1);const b=changeQuantity(a,"burger",1);const c=changeQuantity(b,"yogurt",1);
+ assert.equal(subtotal(c),5270);assert.equal(count(c),3);assert.deepEqual(initial,{});
+ assert.deepEqual(changeQuantity(c,"camera",1),c);assert.deepEqual(changeQuantity(c,"unknown",1),c);
+ assert.deepEqual(changeQuantity(a,"burger",-1),{});assert.deepEqual(changeQuantity({},"burger",-1),{});
+ assert.equal(changeQuantity({burger:99},"burger",1).burger,99);
+ assert.equal(cartLines({camera:1,burger:-1,yogurt:100}).length,0);
+ assert.equal(money(null),"Consultar");assert.ok(money(1990).startsWith("S/ "));
+});
+test("favorites are immutable and only known fixtures",()=>{
+ const a=new Set();const b=toggleFavorite(a,"camera");assert.equal(a.size,0);assert.ok(b.has("camera"));assert.equal(toggleFavorite(b,"camera").size,0);assert.equal(toggleFavorite(b,"unknown"),b);assert.equal(findItem("unknown"),undefined);
+});
+test("Inicio implementation retains security boundaries and reference section order",()=>{
+ const app=read("apps/desktop/web/App.tsx");const home=read("apps/desktop/web/features/home/HomePage.tsx");
+ assert.doesNotMatch(app+home,/dangerouslySetInnerHTML|innerHTML|fetch\(/);
+ const headings=["Oportunidades de hoy","Comercios cerca de ti","Del campo a tu negocio.","Grandes hallazgos en Marketplace","Una escapada de fin de semana","Recomendado para ti"];
+ let prev=-1;for(const heading of headings){const index=home.indexOf(heading);assert.ok(index>prev,heading);prev=index;}
+ assert.match(read("apps/desktop/vite.config.mjs"),/assetsInlineLimit: 0/);
+ assert.match(read("apps/desktop/web/components/Dialog.tsx"),/showModal/);
+});

@@ -1,8 +1,2 @@
-/* Provisional technical tokens. Not approved brand identity. */
-:root {
-  --desktop-font: system-ui, sans-serif;
-  --desktop-content-width: 78rem;
-  --desktop-space: 1rem;
-  --desktop-border-color: GrayText;
-  --desktop-focus-color: Highlight;
-}
+/* Inicio V05: provisional values, not final brand identity. */
+:root{--bg:#f7f7f5;--white:#fff;--ink:#222321;--muted:#656861;--line:#e8e8e3;--accent:#df432e;--accent-text:#b73523;--sidebar:222px;--radius:15px;--desktop-font:"Segoe UI",Arial,sans-serif}
