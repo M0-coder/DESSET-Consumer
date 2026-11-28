@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>DESSET Consumer</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header><strong>DESSET</strong><span>Entorno de desarrollo</span></header>
+  <nav aria-label="Navegación principal">
+    <button type="button" data-route="home" aria-current="page">Inicio</button>
+    <button type="button" data-route="catalog">Explorar</button>
+    <button type="button" data-route="cart">Carrito</button>
+    <button type="button" data-route="orders">Pedidos</button>
+  </nav>
+  <main id="view" tabindex="-1">
+    <h1 id="view-title">Inicio</h1>
+    <p id="view-description">Interfaz inicial. No hay conexión con servicios comerciales.</p>
+  </main>
+  <footer>Prototipo local · Sin operaciones reales</footer>
+</body>
+</html>

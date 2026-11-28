@@ -1,0 +1,23 @@
+name: Consumer foundation
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  structure-and-web-unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Check Node availability
+        run: node --version
+      - name: Check JavaScript syntax
+        run: |
+          node --check apps/desktop/web/app.mjs
+          node --check apps/desktop/web/navigation.mjs
+      - name: Run foundation tests
+        run: node --test tests/foundation.test.mjs
