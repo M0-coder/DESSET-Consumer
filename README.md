@@ -1,21 +1,13 @@
 # DESSET Consumer
 
-Aplicación de clientes de DESSET. Monorepo por producto; Desktop primero, Android después, iOS posteriormente. No es la web institucional ni el backend.
+Monorepo de la aplicación de clientes. Windows primero, Android después, iOS posteriormente. No es la web institucional ni el backend.
 
-## Estado
-- Desktop: interfaz web local inicial y configuración del contenedor Tauri 2; versiones directas fijadas; compilación nativa y lockfile pendientes.
-- Android / iOS: estructura y límites documentados; proyectos nativos aún no inicializados.
-- Backend: no conectado. No hay pedidos, pagos ni datos reales.
-- Repositorio actualmente público: no introducir secretos, información de clientes ni activos reservados.
+- Desktop: React, TypeScript estricto, Vite, Tauri 2, Rust y WebView2. Interfaz provisional, sin operación real.
+- Android/iOS: estructura reservada, sin proyecto compilable.
+- Contratos y diseño compartidos en `packages/`.
+- Repositorio público: no introducir secretos, datos reales o activos reservados.
 
-## Estructura
-- `apps/desktop/`: interfaz web y contenedor Windows.
-- `apps/android/`, `apps/ios/`: futuras aplicaciones nativas.
-- `packages/contracts/`, `packages/design-system/`: contratos y lenguaje visual compartidos.
-- `docs/`: arquitectura, alcance, seguridad, calidad y distribución.
-
-## Comprobación inicial
-Requiere Node.js 22. Ejecutar `node --test tests/*.test.mjs` desde la raíz (en PowerShell puede usarse `node --test tests/foundation.test.mjs`). No instala paquetes.
-Para previsualizar la interfaz web: `python -m http.server 8080 --bind 127.0.0.1 --directory apps/desktop/web` y abrir http://127.0.0.1:8080. No equivale a ejecutar el binario de escritorio.
+## Desarrollo Desktop
+Node 22 (>=22.12), npm y requisitos oficiales de Tauri para Windows. Desde `apps/desktop`: `npm ci`, `npm test`, `npm run build`. Si aún no existe package-lock.json, la CI de resolución inicial lo genera para revisión; no se considera un build reproducible hasta incorporarlo. Para previsualizar en navegador: `npm run preview` después del build. Para compilar Windows: ver [Desktop](apps/desktop/README.md).
 
 Ver [arquitectura](docs/architecture.md), [alcance](docs/product-scope.md), [calidad](docs/quality.md), [seguridad](SECURITY.md) y [contribución](CONTRIBUTING.md).

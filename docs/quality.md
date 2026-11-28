@@ -1,20 +1,20 @@
 # Calidad y evidencia
 
-La CI inicial comprueba estructura, sintaxis JS y pruebas unitarias de navegación. No representa compilación ni validación de Windows, Android o iOS.
+La CI separa la resolución inicial de lockfiles, la compilación y el tipado web, y el build Windows. Hasta incorporar los lockfiles revisados, no declarar reproducibilidad. Un build nativo no equivale a ejecución interactiva.
 
-| Dimensión | Criterio para avanzar |
+| Dimensión | Criterio |
 |---|---|
-| Arquitectura | Límites por plataforma; contratos revisados |
-| Compilación | Windows: Cargo.lock, toolchain fijada (pendiente validar), build limpio; Android/iOS: sus proyectos y builds cuando se activen |
-| Pruebas unitarias | Lógica implementada, casos negativos |
-| Instrumentadas/UI | Windows en host real; Android emulador/dispositivo; iOS simulador/dispositivo |
-| Cobertura | Medir por módulo real; sin porcentajes inventados |
-| Análisis estático | Sintaxis JS inicial; lint y Clippy al activar toolchains |
-| CI | Jobs separados, permisos mínimos, SHA y logs |
-| Seguridad | CSP, revisión de permisos, dependencias, SBOM y firma antes de release |
-| Reproducibilidad | Lockfiles y toolchains fijados; build desde clon limpio |
-| Mutation testing | Para lógica crítica cuando exista; no simular resultados |
-| Deuda técnica | Registrar bloqueos y resolver los que afectan al hito |
-| Evidencia | SHA, comando, resultado, artefacto/log; nunca declarar PASS sin ejecución |
+| Arquitectura | Límites por plataforma y contratos |
+| Compilación | npm ci + Vite; cargo build --locked --features custom-protocol en Windows |
+| Unitarias | Navegación y casos negativos; ampliar con funcionalidad real |
+| Instrumentadas/UI | WebView2 en Windows interactivo; móviles al activarlos |
+| Cobertura | Medir por módulo, sin cifras inventadas |
+| Estático | TypeScript estricto; lint y Clippy según alcance |
+| CI | SHA exacto, permisos mínimos, logs, sin publicar |
+| Seguridad | CSP, capacidades mínimas, revisión dependencias y SBOM antes de release |
+| Reproducibilidad | Lockfiles revisados, versiones y builds limpios |
+| Mutation testing | Lógica crítica cuando exista |
+| Deuda técnica | Bloqueos que afecten al hito |
+| Evidencia | Comando, SHA, resultados verificables |
 
-Criterio de cierre de esta fundación: estructura revisada y CI inicial satisfactoria. Siguiente hito: ejecutar el shell de Windows y comprobar navegación. No publicar.
+Objetivos no medidos: arranque frío <2 s, 60 FPS, interacción local <100 ms, RAM en equipo de referencia y WCAG 2.2 AA aplicable. Definir protocolo y hardware antes de exigir cifras. No usar estas metas para retrasar indefinidamente el primer flujo comercial.

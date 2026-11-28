@@ -9,3 +9,6 @@ tauri-build = { version = "=2.7.6", features = [] }
 
 [dependencies]
 tauri = { version = "=2.12.7", features = [] }
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]

@@ -1,7 +1,7 @@
 # Próximos hitos
 
-1. Validar estructura y pruebas iniciales.
-2. Confirmar versiones fijadas de Rust y Tauri, generar y revisar Cargo.lock, compilar y ejecutar Desktop en Windows; comprobar navegación y accesibilidad.
-3. Implementar catálogo/carrito de prueba y contrato API versionado; conectar solo staging cuando exista.
-4. Validar pedido de extremo a extremo con sistemas de comercios y reparto.
-5. Activar Android; después iOS. No crear capas, servicios o repositorios adicionales sin necesidad.
+1. Migrar la interfaz provisional a React/TypeScript/Vite; verificar tipado y compilación.
+2. Incorporar lockfiles y validar build Windows; ejecutar en equipo interactivo.
+3. Implementar primera maqueta aprobada por el estudio de diseño; revisar accesibilidad y fidelidad visual.
+4. Catálogo/carrito de prueba y contrato API; integrar staging cuando exista.
+5. Validar pedido extremo a extremo. Activar Android y luego iOS. No agregar capas sin necesidad.

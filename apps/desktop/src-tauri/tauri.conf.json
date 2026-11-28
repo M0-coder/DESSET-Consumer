@@ -4,7 +4,8 @@
   "version": "0.1.0",
   "identifier": "lat.desset.consumer",
   "build": {
-    "frontendDist": "../web"
+    "frontendDist": "../dist",
+    "beforeBuildCommand": "npm run build"
   },
   "app": {
     "withGlobalTauri": false,
