@@ -1,6 +1,6 @@
 # Calidad y evidencia
 
-La CI separa la resolución inicial de lockfiles, la compilación y el tipado web, y el build Windows. Hasta incorporar los lockfiles revisados, no declarar reproducibilidad. Un build nativo no equivale a ejecución interactiva.
+La CI exige npm ci y cargo --locked con ambos lockfiles versionados. Distinguir resolución bloqueada de reproducibilidad binaria bit a bit; esta última no se ha acreditado. Un build nativo no equivale a ejecución interactiva.
 
 | Dimensión | Criterio |
 |---|---|

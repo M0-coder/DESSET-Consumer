@@ -1,11 +1,12 @@
-:root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+@import "./styles/tokens.css";
+:root { color-scheme: light dark; font-family: var(--desktop-font); }
 * { box-sizing: border-box; }
-body { margin: 0 auto; max-width: 78rem; min-height: 100vh; padding: clamp(1rem, 4vw, 3rem); }
+body { margin: 0 auto; max-width: var(--desktop-content-width); min-height: 100vh; padding: clamp(1rem, 4vw, 3rem); }
 header { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-bottom: 1.5rem; }
 header strong { font-size: 1.5rem; letter-spacing: .08em; }
-nav { display: flex; gap: .5rem; flex-wrap: wrap; border-bottom: 1px solid GrayText; padding-bottom: 1rem; }
-button { font: inherit; padding: .7rem 1rem; border: 1px solid GrayText; border-radius: .4rem; cursor: pointer; }
+nav { display: flex; gap: .5rem; flex-wrap: wrap; border-bottom: 1px solid var(--desktop-border-color); padding-bottom: 1rem; }
+button { font: inherit; padding: .7rem 1rem; border: 1px solid var(--desktop-border-color); border-radius: .4rem; cursor: pointer; }
 button[aria-current="page"] { font-weight: 700; border: 2px solid currentColor; }
-button:focus-visible, main:focus-visible { outline: 3px solid Highlight; outline-offset: 3px; }
+button:focus-visible, main:focus-visible { outline: 3px solid var(--desktop-focus-color); outline-offset: 3px; }
 main { padding-block: 2rem; min-height: 16rem; }
-footer { border-top: 1px solid GrayText; padding-block: 1rem; }
+footer { border-top: 1px solid var(--desktop-border-color); padding-block: 1rem; }

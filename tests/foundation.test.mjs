@@ -30,3 +30,17 @@ test("React entrypoint and strict TypeScript settings", () => {
   assert.equal(ts.compilerOptions.strict,true);
   assert.equal(ts.compilerOptions.jsx,"react-jsx");
 });
+
+test("design handoff keeps the shell and provisional tokens separate", () => {
+  for (const path of ["apps/desktop/web/components/AppShell.tsx","apps/desktop/web/components/PagePlaceholder.tsx","apps/desktop/web/styles/tokens.css","docs/design-handoff.md","docs/windows-baseline-01.md"]) assert.ok(existsSync(new URL(path,root)),path);
+  assert.match(read("apps/desktop/web/styles.css"), /styles\/tokens\.css/);
+  assert.match(read("apps/desktop/web/App.tsx"), /<AppShell/);
+});
+test("both dependency locks are tracked inputs to CI", () => {
+  assert.equal(JSON.parse(read("apps/desktop/package-lock.json")).lockfileVersion,3);
+  assert.match(read("apps/desktop/src-tauri/Cargo.lock"), /version = 4/);
+  const ci = read(".github/workflows/foundation.yml");
+  assert.match(ci, /npm ci/);
+  assert.match(ci, /cargo build --locked/);
+  assert.doesNotMatch(ci, /generate-lockfile|CARGO_LOCK_CHUNK/);
+});

@@ -28,7 +28,7 @@ jobs:
       - name: Dependency advisory check
         run: npm audit --audit-level=high
   windows-native:
-    runs-on: windows-latest
+    runs-on: windows-2022
     timeout-minutes: 35
     defaults:
       run:
@@ -44,16 +44,9 @@ jobs:
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Build frontend
         run: npm run build
-      - name: Resolve initial Cargo lock if absent (review before merge)
+      - name: Verify locked Rust dependency graph
         working-directory: apps/desktop/src-tauri
-        shell: pwsh
-        run: |
-          if (-not (Test-Path Cargo.lock)) {
-            cargo generate-lockfile
-            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-            $b = [Convert]::ToBase64String([IO.File]::ReadAllBytes((Resolve-Path Cargo.lock).Path))
-            for ($i = 0; $i -lt $b.Length; $i += 800) { Write-Output ("CARGO_LOCK_CHUNK:" + $b.Substring($i, [Math]::Min(800, $b.Length - $i))) }
-          }
+        run: cargo metadata --locked --format-version 1 --no-deps
       - name: Compile Windows executable
         working-directory: apps/desktop/src-tauri
         run: cargo build --locked --features custom-protocol
@@ -64,3 +57,19 @@ jobs:
           $exe = "target/debug/desset-consumer.exe"
           if (-not (Test-Path $exe)) { throw "Executable missing" }
           Get-FileHash $exe -Algorithm SHA256
+      - name: Prepare internal test artifact
+        shell: pwsh
+        run: |
+          $out = Join-Path $env:RUNNER_TEMP "desset-baseline"
+          New-Item -ItemType Directory -Force $out | Out-Null
+          Copy-Item src-tauri/target/debug/desset-consumer.exe $out
+          $hash = (Get-FileHash (Join-Path $out "desset-consumer.exe") -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  desset-consumer.exe" | Set-Content -Encoding ascii (Join-Path $out "SHA256SUMS.txt")
+          "Source SHA: ${{ github.sha }}. Unsigned debug prototype; not for commercial distribution. Requires WebView2." | Set-Content -Encoding utf8 (Join-Path $out "README.txt")
+      - name: Archive internal test executable
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: desset-windows-x64-baseline-${{ github.sha }}
+          path: ${{ runner.temp }}/desset-baseline/
+          retention-days: 7
+          if-no-files-found: error
