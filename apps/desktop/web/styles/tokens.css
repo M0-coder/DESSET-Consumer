@@ -1,0 +1,8 @@
+/* Provisional technical tokens. Not approved brand identity. */
+:root {
+  --desktop-font: system-ui, sans-serif;
+  --desktop-content-width: 78rem;
+  --desktop-space: 1rem;
+  --desktop-border-color: GrayText;
+  --desktop-focus-color: Highlight;
+}
